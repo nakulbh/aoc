@@ -10,16 +10,21 @@ fn main() {
                 }
             }
 
-            // Rank numbers by frequency only (highest count first).
             let mut ranked: Vec<(i64, usize)> = counts.into_iter().collect();
-            ranked.sort_by(|a, b| b.1.cmp(&a.1));
 
-            // Multiply the three most occurring numbers (the keys, not the counts).
-            ranked
-                .into_iter()
-                .take(3)
-                .map(|(number, _)| i128::from(number))
-                .product::<i128>()
+            // Rank by frequency descending (highest count first).
+            ranked.sort_by(|a, b| b.1.cmp(&a.1));
+            // Three most occurring numbers (the keys, not the counts).
+            let most: Vec<i64> = ranked.iter().take(3).map(|(number, _)| *number).collect();
+
+            // Rank by frequency ascending (lowest count first).
+            ranked.sort_by(|a, b| a.1.cmp(&b.1));
+            // Three least occurring numbers (the keys, not the counts).
+            let least: Vec<i64> = ranked.iter().take(3).map(|(number, _)| *number).collect();
+            let most_product: i128 = most.iter().copied().map(i128::from).product();
+            let least_product: i128 = least.iter().copied().map(i128::from).product();
+
+            format!("{most_product}\n{least_product}")
         }
     );
 }
