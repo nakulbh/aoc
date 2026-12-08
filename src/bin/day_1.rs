@@ -2,7 +2,7 @@ fn main() {
     println!("{}", {
         // Count how many times each number appears in the input file.
         let mut counts = std::collections::HashMap::<i64, usize>::new();
-        for line in include_str!("input").lines() {
+        for line in include_str!("input_day1").lines() {
             if let Ok(number) = line.trim().parse::<i64>() {
                 *counts.entry(number).or_insert(0) += 1;
             }
